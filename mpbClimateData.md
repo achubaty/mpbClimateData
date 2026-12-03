@@ -50,7 +50,7 @@ We use the `BioSIM` R package [@Fortin:2021] to get historical and projected win
 # Usage
 
 
-```r
+``` r
 library(SpaDES.core)
 
 setPaths(modulePath = file.path(".."))
@@ -80,25 +80,22 @@ mySimOut <- spades(mySim)
 Provide a summary of user-visible parameters.
 
 
-```
-## defineParameter: '.plotInitialTime' is not of specified type 'numeric'.
-```
-
-
-
-|paramName        |paramClass |default    |min  |max  |paramDesc                                                                                                                                            |
-|:----------------|:----------|:----------|:----|:----|:----------------------------------------------------------------------------------------------------------------------------------------------------|
-|climateScenario  |character  |RCP45      |NA   |NA   |The climate scenario to use. One of RCP45 or RCP85.                                                                                                  |
-|suitabilityIndex |character  |R          |NA   |NA   |The MPB climatic suitabilty index to use. One of 'S', 'L', 'R', or 'G'.                                                                              |
-|windMonths       |integer    |7          |1    |12   |A vector of length 1 or more, indicating the month(s) of the year from which to extract wind data. This should correspond to the months of dispersal |
-|.maxMemory       |numeric    |1e+09      |NA   |NA   |Used to set the 'maxmemory' raster option. See '?rasterOptions'.                                                                                     |
-|.plots           |character  |screen     |NA   |NA   |This describes the simulation time at which the first plot event should occur                                                                        |
-|.plotInitialTime |numeric    |start(sim) |1981 |2100 |This describes the simulation time at which the first plot event should occur                                                                        |
-|.plotInterval    |numeric    |NA         |NA   |NA   |This describes the simulation time interval between plot events                                                                                      |
-|.saveInitialTime |numeric    |NA         |NA   |NA   |This describes the simulation time at which the first save event should occur                                                                        |
-|.saveInterval    |numeric    |NA         |NA   |NA   |This describes the simulation time interval between save events                                                                                      |
-|.tempdir         |character  |           |NA   |NA   |Temporary (scratch) directory to use for transient files (e.g., GIS intermediates).                                                                  |
-|.useCache        |logical    |FALSE      |NA   |NA   |Should this entire module be run with caching activated?                                                                                             |
+|paramName          |paramClass |default      |min  |max  |paramDesc                                                                                                                                            |cacheKey |
+|:------------------|:----------|:------------|:----|:----|:----------------------------------------------------------------------------------------------------------------------------------------------------|:--------|
+|climateScenario    |character  |RCP45        |NA   |NA   |The climate scenario to use. One of RCP45 or RCP85.                                                                                                  |TRUE     |
+|cloudCacheFolderID |character  |1225VXvt.... |NA   |NA   |Google Drive folder ID where cached BioSim windmaps can be retrieved.                                                                                |TRUE     |
+|cloudCacheFileIDs  |character  |08cbf5d4.... |NA   |NA   |BioSim windmap cache ids to retrieve from `cloudCacheFolderID`.                                                                                      |TRUE     |
+|suitabilityIndex   |character  |R            |NA   |NA   |The MPB climatic suitabilty index to use. One of 'S', 'L', 'R', or 'G'.                                                                              |TRUE     |
+|usePrerun          |logical    |TRUE         |NA   |NA   |Should cached or pre-run calls to BioSIM functions be used?                                                                                          |TRUE     |
+|windMonths         |integer    |7            |1    |12   |A vector of length 1 or more, indicating the month(s) of the year from which to extract wind data. This should correspond to the months of dispersal |TRUE     |
+|.maxMemory         |numeric    |6e+10        |NA   |NA   |Used to set the 'maxmemory' raster option. See '?rasterOptions'.                                                                                     |TRUE     |
+|.plots             |character  |screen       |NA   |NA   |This describes the simulation time at which the first plot event should occur                                                                        |TRUE     |
+|.plotInitialTime   |numeric    |0            |1981 |2100 |This describes the simulation time at which the first plot event should occur                                                                        |TRUE     |
+|.plotInterval      |numeric    |NA           |NA   |NA   |This describes the simulation time interval between plot events                                                                                      |TRUE     |
+|.saveInitialTime   |numeric    |NA           |NA   |NA   |This describes the simulation time at which the first save event should occur                                                                        |TRUE     |
+|.saveInterval      |numeric    |NA           |NA   |NA   |This describes the simulation time interval between save events                                                                                      |TRUE     |
+|.tempdir           |character  |             |NA   |NA   |Temporary (scratch) directory to use for transient files (e.g., GIS intermediates).                                                                  |TRUE     |
+|.useCache          |logical    |FALSE        |NA   |NA   |Should this entire module be run with caching activated?                                                                                             |TRUE     |
 
 # Events
 
@@ -120,29 +117,18 @@ How to obtain input data, and a description of the data required by the module.
 If `sourceURL` is specified, `downloadData("mpbClimateData", "..")` may be sufficient.
 
 
-```
-## defineParameter: '.plotInitialTime' is not of specified type 'numeric'.
-```
-
-
-
-|objectName          |objectClass     |desc                                                                                                                                                                                                                                                                                                                                                                           |sourceURL                                                                                                                                                                                   |
-|:-------------------|:---------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|climateMapRandomize |list            |List with 2 elements: srcYears, rmYears. Each of these should be a numeric vector of years (sim$climateSuitabilityMaps must have layer names that contain the full 4-digit numeric year, e.g., X2010), with 'scrYears' being the pool of years to take data from to use in 'rmYears'. This is intended for cases where future projected climate data is unavailable or corrupt |https://drive.google.com/file/d/1u4TpfkVonGk9FEw5ygShY1xiuk3FqKo3/view?usp=sharing                                                                                                          |
-|climateMapFiles     |character       |Vector of filenames correspoding to climate suitablity map layers                                                                                                                                                                                                                                                                                                              |https://drive.google.com/file/d/1u4TpfkVonGk9FEw5ygShY1xiuk3FqKo3/view?usp=sharing                                                                                                          |
-|rasterToMatch       |RasterLayer     |if not supplied, will default to standAgeMap                                                                                                                                                                                                                                                                                                                                   |NA                                                                                                                                                                                          |
-|standAgeMap         |RasterLayer     |stand age map in study area, default is Canada national stand age map                                                                                                                                                                                                                                                                                                          |http://ftp.maps.canada.ca/pub/nrcan_rncan/Forests_Foret/canada-forests-attributes_attributs-forests-canada/2001-attributes_attributs-2001/NFI_MODIS250m_2001_kNN_Structure_Stand_Age_v1.tif |
-|studyArea           |SpatialPolygons |The study area to which all maps will be cropped and reprojected.                                                                                                                                                                                                                                                                                                              |NA                                                                                                                                                                                          |
+|objectName          |objectClass     |desc                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |sourceURL                                                                                                                                                                                   |
+|:-------------------|:---------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|climateMapRandomize |list            |List with 2 elements: srcYears, rmYears. Each of these should be a numeric vector of years (sim$climateSuitabilityMaps must have layer names that contain the full 4-digit numeric year, e.g., X2010), with 'scrYears' being the pool of years to take data from to use in 'rmYears'. This is intended for cases where future projected climate data is unavailable or corrupt. If TRUE, then it will currently select 2021 as the final year of 'data' and every year beyond that will be randomized |https://drive.google.com/file/d/1u4TpfkVonGk9FEw5ygShY1xiuk3FqKo3/view?usp=sharing                                                                                                          |
+|climateMapRandomize |logical         |List with 2 elements: srcYears, rmYears. Each of these should be a numeric vector of years (sim$climateSuitabilityMaps must have layer names that contain the full 4-digit numeric year, e.g., X2010), with 'scrYears' being the pool of years to take data from to use in 'rmYears'. This is intended for cases where future projected climate data is unavailable or corrupt. If TRUE, then it will currently select 2021 as the final year of 'data' and every year beyond that will be randomized |https://drive.google.com/file/d/1u4TpfkVonGk9FEw5ygShY1xiuk3FqKo3/view?usp=sharing                                                                                                          |
+|climateMapFiles     |character       |Vector of filenames correspoding to climate suitablity map layers                                                                                                                                                                                                                                                                                                                                                                                                                                     |https://drive.google.com/file/d/1u4TpfkVonGk9FEw5ygShY1xiuk3FqKo3/view?usp=sharing                                                                                                          |
+|rasterToMatch       |RasterLayer     |if not supplied, will default to standAgeMap                                                                                                                                                                                                                                                                                                                                                                                                                                                          |NA                                                                                                                                                                                          |
+|standAgeMap         |RasterLayer     |stand age map in study area, default is Canada national stand age map                                                                                                                                                                                                                                                                                                                                                                                                                                 |http://ftp.maps.canada.ca/pub/nrcan_rncan/Forests_Foret/canada-forests-attributes_attributs-forests-canada/2001-attributes_attributs-2001/NFI_MODIS250m_2001_kNN_Structure_Stand_Age_v1.tif |
+|studyArea           |SpatialPolygons |The study area to which all maps will be cropped and reprojected.                                                                                                                                                                                                                                                                                                                                                                                                                                     |NA                                                                                                                                                                                          |
 
 ## Output data
 
 Description of the module outputs.
-
-
-```
-## defineParameter: '.plotInitialTime' is not of specified type 'numeric'.
-```
-
 
 
 |objectName             |objectClass |desc                                                                                                |
