@@ -389,14 +389,15 @@ GenerateClimate <- function(sim) {
     }
   }
 
-  ## write to disk; they are enormous
+  ## write to disk; they are enormous. In this run's outputPath: runs on other study areas
+  ## or grids, perhaps at the same time, write rasters of the same name
   for (nam in nams) {
     out <- writeTo(overwrite = TRUE,
       sim[[nam]],
-      writeTo = paste0(dataPath(sim),
-                       filenameGenerator(nam, start(sim), end(sim)),
+      writeTo = file.path(outputPath(sim),
+                          paste0(filenameGenerator(nam, start(sim), end(sim)),
                        # stNoColons = stNoColons),
-                       ".tif")) |>
+                       ".tif"))) |>
       Cache(omitArgs = c("from"), .cacheExtra = digs[[nam]])
     sim[[nam]] <- out
 
