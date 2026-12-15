@@ -29,6 +29,7 @@ test_that("outputs are the expected names and classes", {
   expect_identical(
     outputs[order(names(outputs))],
     c(climateSuitabilityMaps = "RasterStack",
+      growthCovariateStacks  = "list",
       windDirStack           = "RasterStack",
       windSpeedStack         = "RasterStack")
   )
@@ -41,6 +42,7 @@ test_that("parameters are the expected names", {
     c(".maxMemory", ".plotInitialTime", ".plotInterval", ".plots",
       ".saveInitialTime", ".saveInterval", ".tempdir", ".useCache",
       "climateScenario", "cloudCacheFileIDs", "cloudCacheFolderID",
+      "growthCovariateResolution", "growthCovariates", "growthCovariateYears",
       "suitabilityIndex", "usePrerun", "windMonths")
   )
 })
@@ -62,6 +64,9 @@ test_that("parameters have the expected classes and defaults", {
       `climateScenario` = "character",
       `cloudCacheFileIDs` = "character",
       `cloudCacheFolderID` = "character",
+      `growthCovariateResolution` = "numeric",
+      `growthCovariates` = "character",
+      `growthCovariateYears` = "integer",
       `suitabilityIndex` = "character",
       `usePrerun` = "logical",
       `windMonths` = "integer")
@@ -79,6 +84,9 @@ test_that("parameters have the expected classes and defaults", {
   expect_identical(default("climateScenario"), "RCP45")
   expect_identical(default("cloudCacheFileIDs"), c("08cbf5d4fa5d122a", "8c6f0c4965370cf3", "b74daa01256a65a2", "5c958db389b8ff6f"))
   expect_identical(default("cloudCacheFolderID"), "1225VXvtkHdkhLgQbl_CUd-6aVYOy9OD7")
+  expect_identical(default("growthCovariateResolution"), 5000)
+  expect_identical(default("growthCovariates"), NA_character_)
+  expect_identical(default("growthCovariateYears"), NA_integer_)
   expect_identical(default("suitabilityIndex"), "R")
   expect_identical(default("usePrerun"), TRUE)
   expect_identical(default("windMonths"), 7L)
