@@ -21,7 +21,7 @@ defineModule(sim, list(
   citation = list("citation.bib"),
   documentation = list("README.txt", "mpbClimateData.Rmd"),
   reqdPkgs = list("achubaty/amc@development",
-                  c(BioSIM = "RNCan/BioSimClient_R@main"), ## not on CRAN; the name is the package's, which differs from the repo's
+                  "CWFC-CCFB/J4R", BioSIM = "RNCan/BioSimClient_R", ## named: the repo name differs from the package name (BioSIM)
                   "grid", "CircStats",
                   "PredictiveEcology/LandR@development (>= 1.0.4)",
                   "magrittr", # "maptools",
