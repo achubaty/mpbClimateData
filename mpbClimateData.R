@@ -21,7 +21,7 @@ defineModule(sim, list(
   citation = list("citation.bib"),
   documentation = list("README.txt", "mpbClimateData.Rmd"),
   reqdPkgs = list("achubaty/amc@development",
-                  "BioSIM", ## RNCan/BioSimClient_R; needs J4R v1.1.8 (v1.1.9 is broken on ubuntu)
+                  "RNCan/BioSimClient_R@main", ## package BioSIM; not on CRAN
                   "grid", "CircStats",
                   "PredictiveEcology/LandR@development (>= 1.0.4)",
                   "magrittr", # "maptools",
