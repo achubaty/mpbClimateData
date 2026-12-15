@@ -81,6 +81,9 @@ Provide a summary of user-visible parameters.
 | climateScenario | character | RCP45 | NA | NA | The climate scenario to use. One of RCP45 or RCP85. | TRUE |
 | cloudCacheFolderID | character | 1225VXvt.... | NA | NA | Google Drive folder ID where cached BioSim windmaps can be retrieved. | TRUE |
 | cloudCacheFileIDs | character | 08cbf5d4.... | NA | NA | BioSim windmap cache ids to retrieve from `cloudCacheFolderID`. | TRUE |
+| growthCovariates | character | NA | NA | NA | Covariates of MPB growth to make from BioSIM, per year: 'cold_tolerance' (MPB_Cold_Tolerance_Annual, Psurv: % of larvae surviving the winter; Kevan Rastello's coldTolerance), 'smi' (Soil_Moisture_Index_Annual, SMImean). NA: none. See sim\$growthCovariateStacks. | TRUE |
+| growthCovariateResolution | numeric | 5000 | 500 | NA | Resolution (m) of the grid the growthCovariates are computed on, with each cell's mean elevation; then interpolated (bilinear) to rasterToMatch. | TRUE |
+| growthCovariateYears | integer | NA | 1981 | 2100 | Years of the growthCovariates. NA: start(sim) to end(sim), not past last year. | TRUE |
 | suitabilityIndex | character | R | NA | NA | The MPB climatic suitabilty index to use. One of 'S', 'L', 'R', or 'G'. | TRUE |
 | usePrerun | logical | TRUE | NA | NA | Should cached or pre-run calls to BioSIM functions be used? | TRUE |
 | windMonths | integer | 7 | 1 | 12 | A vector of length 1 or more, indicating the month(s) of the year from which to extract wind data. This should correspond to the months of dispersal | TRUE |
@@ -129,6 +132,7 @@ Description of the module outputs.
 |:---|:---|:---|
 | climateSuitabilityMaps | RasterStack | A time series of climatic suitablity RasterLayers, each with previx 'X' and the year, e.g., 'X2010' |
 | windDirStack | RasterStack | RasterStack of dominant wind direction maps for every location and year in the study area |
+| growthCovariateStacks | list | Named list, one SpatRaster per growthCovariates parameter value, layers 'X<year>' (BioSIM's year), aligned with rasterToMatch. NULL without growthCovariates. |
 | windSpeedStack | RasterStack | RasterStack of wind speed maps (km/h) for every location and year in the study area |
 
 # Links to other modules
