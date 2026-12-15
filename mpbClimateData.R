@@ -45,6 +45,15 @@ defineModule(sim, list(
                     ## TODO: need better mechanism to deal with studyArea changes !!
                     NA_character_, NA_character_,
                     "BioSim windmap cache ids to retrieve from `cloudCacheFolderID`."),
+    defineParameter("growthCovariates", "character", NA_character_, NA, NA,
+                    paste("Covariates of MPB growth to make from BioSIM, per year: 'cold_tolerance' (MPB_Cold_Tolerance_Annual,",
+                          "Psurv: % of larvae surviving the winter; Kevan Rastello's coldTolerance), 'smi'",
+                          "(Soil_Moisture_Index_Annual, SMImean). NA: none. See sim$growthCovariateStacks.")),
+    defineParameter("growthCovariateResolution", "numeric", 5000, 500, NA,
+                    paste("Resolution (m) of the grid the growthCovariates are computed on, with each cell's mean",
+                          "elevation; then interpolated (bilinear) to rasterToMatch.")),
+    defineParameter("growthCovariateYears", "integer", NA_integer_, 1981L, 2100L,
+                    "Years of the growthCovariates. NA: start(sim) to end(sim), not past last year."),
     defineParameter("suitabilityIndex", "character", "R", NA_character_, NA_character_,
                     "The MPB climatic suitabilty index to use. One of 'S', 'L', 'R', or 'G'."),
     defineParameter("usePrerun", "logical", TRUE, NA, NA,
@@ -98,6 +107,9 @@ defineModule(sim, list(
     createsOutput("climateSuitabilityMaps", "RasterStack", "A time series of climatic suitablity RasterLayers, each with previx 'X' and the year, e.g., 'X2010'"),
     createsOutput("windDirStack", "RasterStack",
                   desc = "RasterStack of dominant wind direction maps for every location and year in the study area"),
+    createsOutput("growthCovariateStacks", "list",
+                  desc = paste("Named list, one SpatRaster per growthCovariates parameter value, layers 'X<year>' (BioSIM's",
+                               "year), aligned with rasterToMatch. NULL without growthCovariates.")),
     createsOutput("windSpeedStack", "RasterStack",
                   desc = "RasterStack of wind speed maps (km/h) for every location and year in the study area"),
   )
@@ -403,7 +415,72 @@ GenerateClimate <- function(sim) {
 
   }
 
+  if (!all(is.na(Par$growthCovariates))) {
+    years <- if (all(is.na(Par$growthCovariateYears))) start(sim):min(end(sim), nowYear() - 1L)
+             else as.integer(Par$growthCovariateYears)
+    sim$growthCovariateStacks <- growthCovariateStacks(sim$rasterToMatch, DEM, Par$growthCovariates,
+                                                       Par$growthCovariateResolution, years)
+  }
+
   return(sim)
+}
+
+## The BioSIM model and output column of each growthCovariates value. cold_tolerance reproduces Kevan
+## Rastello's coldTolerance (r = 0.985, mean |difference| 1.6 at 20 of his cells, 2007-2020); his SMI is
+## matched less closely by any BioSIM soil moisture output (Annual SMImean: r = 0.85).
+growthCovariateModels <- list(cold_tolerance = c(model = "MPB_Cold_Tolerance_Annual", column = "Psurv"),
+                              smi = c(model = "Soil_Moisture_Index_Annual", column = "SMImean"))
+
+#' Yearly growth covariates from BioSIM, on rasterToMatch
+#'
+#' Each covariate is computed by BioSIM at the centres of a `res`-metre grid over `rasterToMatch` (each with
+#' its cells' mean elevation from `DEM`), then interpolated to `rasterToMatch` (bilinear; nearest where
+#' bilinear has no neighbours, at the edges) and masked to it.
+#'
+#' @param rasterToMatch the study area's raster.
+#' @param DEM elevation (m), aligned with `rasterToMatch`.
+#' @param covs character; names of `growthCovariateModels`.
+#' @param res numeric; the BioSIM grid's resolution (m).
+#' @param years integer; at least 2 (the models need more than one year).
+#' @return a named list of SpatRasters, layers `X<year>`.
+growthCovariateStacks <- function(rasterToMatch, DEM, covs, res, years) {
+  bad <- setdiff(covs, names(growthCovariateModels))
+  if (length(bad))
+    stop("growthCovariates must be among ", paste(names(growthCovariateModels), collapse = ", "), "; got ",
+         paste(bad, collapse = ", "))
+  years <- sort(unique(as.integer(years)))
+  if (length(years) < 2L) years <- c(years[1] - 1L, years)
+  asSpat <- function(r) if (inherits(r, "SpatRaster")) r else terra::rast(r) # rast() of a SpatRaster drops its values
+  rtm <- asSpat(rasterToMatch)
+  fact <- max(1L, round(res / terra::res(rtm)[1]))
+  coarse <- terra::aggregate(rtm, fact = fact, fun = "mean", na.rm = TRUE)
+  elev <- terra::aggregate(asSpat(DEM), fact = fact, fun = "mean", na.rm = TRUE)
+  cells <- which(!is.na(coarse[]) & !is.na(elev[]))
+  ll <- sf::st_coordinates(sf::st_transform(sf::st_as_sf(as.data.frame(terra::xyFromCell(coarse, cells)),
+                                                         coords = c("x", "y"), crs = terra::crs(coarse)), 4326))
+  loc <- data.table(id = paste0("ID", seq_along(cells)), lat = ll[, 2], lon = ll[, 1],
+                    elev = as.numeric(elev[cells][[1]]), cell = cells)
+  if (!NROW(loc)) stop("growthCovariates: no cell of rasterToMatch has a value and an elevation")
+  message("growthCovariates: BioSIM at ", NROW(loc), " locations (", res, " m), ", min(years), "-", max(years))
+  lapply(setNames(nm = covs), function(cv) {
+    m <- growthCovariateModels[[cv]]
+    out <- rbindlist(lapply(split(loc, ceiling(seq_len(NROW(loc)) / 1000)), function(l) {
+      o <- Cache(BioSIM::generateWeather, modelNames = m[["model"]], fromYr = min(years), toYr = max(years),
+                 id = l$id, latDeg = l$lat, longDeg = l$lon, elevM = l$elev)
+      as.data.table(o[[1]])[, .(id = KeyID, Year, value = get(m[["column"]]))]
+    }))
+    out <- out[Year %in% years]
+    out[loc, on = "id", cell := i.cell]
+    stk <- terra::rast(lapply(years, function(y) {
+      r <- terra::rast(coarse); r[] <- NA
+      v <- out[Year == y]
+      r[v$cell] <- v$value
+      r
+    }))
+    names(stk) <- paste0("X", years)
+    fine <- terra::cover(terra::resample(stk, rtm, method = "bilinear"), terra::resample(stk, rtm, method = "near"))
+    terra::mask(fine, rtm)
+  })
 }
 
 switchLayer <- function(sim) {
