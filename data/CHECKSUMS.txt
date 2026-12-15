@@ -5,7 +5,6 @@
 "1981-2010_MPB_RegP.tif" "43d55381702e2e5b" "xxhash64" "1066084"
 "1981-2010_MPB_SafP.tif" "08fa0e7f1096e4b4" "xxhash64" "462336"
 "Canada_3ArcMinuteDEM.asc" "3a2b199e357b600c" "xxhash64" "12971520"
-"Canada_3ArcMinuteDEM.asc" "9876000acb7d945ecdbd74d0df15c1c9" "md5" "12971520"
 "gadm36_CAN_1_sp.rds" "6d1f11cf41d68186" "xxhash64" "19080844"
 "kNN-StructureStandVolume.tar" "9a1a0a8ef7356ec4" "xxhash64" "1808496640"
 "mpbClimateData.zip" "6894d0b566902458" "xxhash64" "16832328"
