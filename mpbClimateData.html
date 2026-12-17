@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="index.html">mpbClimateData</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.0.1</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.0.2</span>
       </span>
     </div>
 
@@ -46,13 +46,13 @@
 <p>Get MPB climatic suitability and wind layers.</p>
 <div class="section level2">
 <h2 id="climatic-suitability-indices">Climatic suitability indices<a class="anchor" aria-label="anchor" href="#climatic-suitability-indices"></a></h2>
-<p>Over the last 20 years, and using four indices of MPB climatic suitability, there appears to be a long-term trend in enhanced MPB survival throughout BC and Alberta [@Cooke:2017fem], fuelled by accelerating warmth through the last 20 years. The effects of temperature on seasonal biology in the US Rocky Mountains have been modelled by Logan et al. (1992). The Logan suitability index (L) is based on summer temperatures [@Logan:2003fr]. The effects of temperature on winter mortality in the US Rocky Mountains have been modelled by @Regniere:2007ip. In the Canadian context, the many effects of temperature on MPB recruitment in British Columbia have been modelled by @Safranyik:1975bk. The Safranyik index (S) was subsequently extended to Alberta by @Carroll:2004rm. Once the MPB had come into Alberta in large numbers in 2006 the Régnière index (R) was field validated in Alberta [@Cooke:2009ow]. The North America-wide outputs of these models under standard climate change scenarios were first presented in @Nealis:2008gc, and later received peer-review validation through @Bentz:2010bs and @Safranyik:2010ce. A composite SLR index (G, the default) takes the geometric mean of these three models. These are described in further detail in @Nealis:2008gc and @Nealis:2014re.</p>
+<p>Over the last 20 years, and using four indices of MPB climatic suitability, there appears to be a long-term trend in enhanced MPB survival throughout BC and Alberta (Cooke and Carroll 2017), fuelled by accelerating warmth through the last 20 years. The effects of temperature on seasonal biology in the US Rocky Mountains have been modelled by Logan et al. (1992). The Logan suitability index (L) is based on summer temperatures (Logan et al. 2003). The effects of temperature on winter mortality in the US Rocky Mountains have been modelled by Régnière and Bentz (2007). In the Canadian context, the many effects of temperature on MPB recruitment in British Columbia have been modelled by Safranyik et al. (1975). The Safranyik index (S) was subsequently extended to Alberta by Carroll et al. (2004). Once the MPB had come into Alberta in large numbers in 2006 the Régnière index (R) was field validated in Alberta (Cooke 2009). The North America-wide outputs of these models under standard climate change scenarios were first presented in Nealis and Peter (2008), and later received peer-review validation through Bentz et al. (2010) and Safranyik et al. (2010). A composite SLR index (G, the default) takes the geometric mean of these three models. These are described in further detail in Nealis and Peter (2008) and Nealis and Cooke (2014).</p>
 <p><img src="figures/fig4_Cooke&amp;Carroll_climate_indices.png"></p>
-<p>Our simulation models explore 7 MPB climate scenarios (using each of the four indices: S, L, R, G) used as model drivers. We use the <code>BioSIM</code> R package [@Fortin:2021] to get MPB SLR data from BioSim software [@Regniere:1995BioSim] to generate the climate suitability maps [see @Bentz:2010bs; @Logan:2003fr; @Safranyik:2010ce). The values of each of these indices are bound between 0 and 1, and this value is used to scale the vertical shift of the red-top recruitment curve. All climate maps are projected using a Lambert Conformal Conic projection and cover all of Canada. Where possible, all data downloads and preprocessing were scripted for reproducibility from raw, original sources.</p>
+<p>Our simulation models explore 7 MPB climate scenarios (using each of the four indices: S, L, R, G) used as model drivers. We use the <code>BioSIM</code> R package (Fortin et al. 2021) to get MPB SLR data from BioSim software (Régnière et al. 1995) to generate the climate suitability maps [see Bentz et al. (2010); Logan et al. (2003); Safranyik et al. (2010)). The values of each of these indices are bound between 0 and 1, and this value is used to scale the vertical shift of the red-top recruitment curve. All climate maps are projected using a Lambert Conformal Conic projection and cover all of Canada. Where possible, all data downloads and preprocessing were scripted for reproducibility from raw, original sources.</p>
 </div>
 <div class="section level2">
 <h2 id="wind-speed-and-direction">Wind speed and direction<a class="anchor" aria-label="anchor" href="#wind-speed-and-direction"></a></h2>
-<p>We use the <code>BioSIM</code> R package [@Fortin:2021] to get historical and projected wind data from BioSim software [@Regniere:1995BioSim], and use these to produce maps of wind speed direction for the month of July for each simulation year.</p>
+<p>We use the <code>BioSIM</code> R package (Fortin et al. 2021) to get historical and projected wind data from BioSim software (Régnière et al. 1995), and use these to produce maps of wind speed direction for the month of July for each simulation year.</p>
 </div>
 </div>
 <div class="section level1">
@@ -84,7 +84,7 @@
 <div class="section level1">
 <h1 id="parameters">Parameters<a class="anchor" aria-label="anchor" href="#parameters"></a></h1>
 <p>Provide a summary of user-visible parameters.</p>
-<table style="width:100%;" class="table"><colgroup><col width="9%"><col width="5%"><col width="6%"><col width="2%"><col width="2%"><col width="70%"><col width="4%"></colgroup><thead><tr><th align="left">paramName</th>
+<table style="width:100%;" class="table"><colgroup><col width="14%"><col width="14%"><col width="14%"><col width="14%"><col width="14%"><col width="14%"><col width="14%"></colgroup><thead><tr><th align="left">paramName</th>
 <th align="left">paramClass</th>
 <th align="left">default</th>
 <th align="left">min</th>
@@ -111,6 +111,27 @@
 <td align="left">NA</td>
 <td align="left">NA</td>
 <td align="left">BioSim windmap cache ids to retrieve from <code>cloudCacheFolderID</code>.</td>
+<td align="left">TRUE</td>
+</tr><tr><td align="left">growthCovariates</td>
+<td align="left">character</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">NA</td>
+<td align="left">Covariates of MPB growth to make from BioSIM, per year: ‘cold_tolerance’ (MPB_Cold_Tolerance_Annual, Psurv: % of larvae surviving the winter; Kevan Rastello’s coldTolerance), ‘smi’ (Soil_Moisture_Index_Annual, SMImean). NA: none. See sim$growthCovariateStacks.</td>
+<td align="left">TRUE</td>
+</tr><tr><td align="left">growthCovariateResolution</td>
+<td align="left">numeric</td>
+<td align="left">5000</td>
+<td align="left">500</td>
+<td align="left">NA</td>
+<td align="left">Resolution (m) of the grid the growthCovariates are computed on, with each cell’s mean elevation; then interpolated (bilinear) to rasterToMatch.</td>
+<td align="left">TRUE</td>
+</tr><tr><td align="left">growthCovariateYears</td>
+<td align="left">integer</td>
+<td align="left">NA</td>
+<td align="left">1981</td>
+<td align="left">2100</td>
+<td align="left">Years of the growthCovariates. NA: start(sim) to end(sim), not past last year.</td>
 <td align="left">TRUE</td>
 </tr><tr><td align="left">suitabilityIndex</td>
 <td align="left">character</td>
@@ -207,14 +228,14 @@
 <div class="section level2">
 <h2 id="input-data">Input data<a class="anchor" aria-label="anchor" href="#input-data"></a></h2>
 <p>How to obtain input data, and a description of the data required by the module. If <code>sourceURL</code> is specified, <code>downloadData("mpbClimateData", "..")</code> may be sufficient.</p>
-<table class="table"><colgroup><col width="2%"><col width="2%"><col width="68%"><col width="26%"></colgroup><thead><tr><th align="left">objectName</th>
+<table class="table"><colgroup><col width="25%"><col width="25%"><col width="25%"><col width="25%"></colgroup><thead><tr><th align="left">objectName</th>
 <th align="left">objectClass</th>
 <th align="left">desc</th>
 <th align="left">sourceURL</th>
 </tr></thead><tbody><tr><td align="left">climateMapRandomize</td>
 <td align="left">list</td>
-<td align="left">List with 2 elements: srcYears, rmYears. Each of these should be a numeric vector of years (sim<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>l</mi><mi>i</mi><mi>m</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>S</mi><mi>u</mi><mi>i</mi><mi>t</mi><mi>a</mi><mi>b</mi><mi>i</mi><mi>l</mi><mi>i</mi><mi>t</mi><mi>y</mi><mi>M</mi><mi>a</mi><mi>p</mi><mi>s</mi><mi>m</mi><mi>u</mi><mi>s</mi><mi>t</mi><mi>h</mi><mi>a</mi><mi>v</mi><mi>e</mi><mi>l</mi><mi>a</mi><mi>y</mi><mi>e</mi><mi>r</mi><mi>n</mi><mi>a</mi><mi>m</mi><mi>e</mi><mi>s</mi><mi>t</mi><mi>h</mi><mi>a</mi><mi>t</mi><mi>c</mi><mi>o</mi><mi>n</mi><mi>t</mi><mi>a</mi><mi>i</mi><mi>n</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>f</mi><mi>u</mi><mi>l</mi><mi>l</mi><mn>4</mn><mo>−</mo><mi>d</mi><mi>i</mi><mi>g</mi><mi>i</mi><mi>t</mi><mi>n</mi><mi>u</mi><mi>m</mi><mi>e</mi><mi>r</mi><mi>i</mi><mi>c</mi><mi>y</mi><mi>e</mi><mi>a</mi><mi>r</mi><mo>,</mo><mi>e</mi><mi>.</mi><mi>g</mi><mi>.</mi><mo>,</mo><mi>X</mi><mn>2010</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>w</mi><mi>i</mi><mi>t</mi><msup><mi>h</mi><mo>′</mo></msup><mi>s</mi><mi>c</mi><mi>r</mi><mi>Y</mi><mi>e</mi><mi>a</mi><mi>r</mi><msup><mi>s</mi><mo>′</mo></msup><mi>b</mi><mi>e</mi><mi>i</mi><mi>n</mi><mi>g</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>p</mi><mi>o</mi><mi>o</mi><mi>l</mi><mi>o</mi><mi>f</mi><mi>y</mi><mi>e</mi><mi>a</mi><mi>r</mi><mi>s</mi><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>k</mi><mi>e</mi><mi>d</mi><mi>a</mi><mi>t</mi><mi>a</mi><mi>f</mi><mi>r</mi><mi>o</mi><mi>m</mi><mi>t</mi><mi>o</mi><mi>u</mi><mi>s</mi><mi>e</mi><mi>i</mi><msup><mi>n</mi><mo>′</mo></msup><mi>r</mi><mi>m</mi><mi>Y</mi><mi>e</mi><mi>a</mi><mi>r</mi><msup><mi>s</mi><mo>′</mo></msup><mi>.</mi><mi>T</mi><mi>h</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>n</mi><mi>t</mi><mi>e</mi><mi>n</mi><mi>d</mi><mi>e</mi><mi>d</mi><mi>f</mi><mi>o</mi><mi>r</mi><mi>c</mi><mi>a</mi><mi>s</mi><mi>e</mi><mi>s</mi><mi>w</mi><mi>h</mi><mi>e</mi><mi>r</mi><mi>e</mi><mi>f</mi><mi>u</mi><mi>t</mi><mi>u</mi><mi>r</mi><mi>e</mi><mi>p</mi><mi>r</mi><mi>o</mi><mi>j</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>e</mi><mi>d</mi><mi>c</mi><mi>l</mi><mi>i</mi><mi>m</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>d</mi><mi>a</mi><mi>t</mi><mi>a</mi><mi>i</mi><mi>s</mi><mi>u</mi><mi>n</mi><mi>a</mi><mi>v</mi><mi>a</mi><mi>i</mi><mi>l</mi><mi>a</mi><mi>b</mi><mi>l</mi><mi>e</mi><mi>o</mi><mi>r</mi><mi>c</mi><mi>o</mi><mi>r</mi><mi>r</mi><mi>u</mi><mi>p</mi><mi>t</mi><mi>.</mi><mi>I</mi><mi>f</mi><mi>T</mi><mi>R</mi><mi>U</mi><mi>E</mi><mo>,</mo><mi>t</mi><mi>h</mi><mi>e</mi><mi>n</mi><mi>i</mi><mi>t</mi><mi>w</mi><mi>i</mi><mi>l</mi><mi>l</mi><mi>c</mi><mi>u</mi><mi>r</mi><mi>r</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>l</mi><mi>y</mi><mi>s</mi><mi>e</mi><mi>l</mi><mi>e</mi><mi>c</mi><mi>t</mi><mn>2021</mn><mi>a</mi><mi>s</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>f</mi><mi>i</mi><mi>n</mi><mi>a</mi><mi>l</mi><mi>y</mi><mi>e</mi><mi>a</mi><mi>r</mi><mi>o</mi><msup><mi>f</mi><mo>′</mo></msup><mi>d</mi><mi>a</mi><mi>t</mi><msup><mi>a</mi><mo>′</mo></msup><mi>a</mi><mi>n</mi><mi>d</mi><mi>e</mi><mi>v</mi><mi>e</mi><mi>r</mi><mi>y</mi><mi>y</mi><mi>e</mi><mi>a</mi><mi>r</mi><mi>b</mi><mi>e</mi><mi>y</mi><mi>o</mi><mi>n</mi><mi>d</mi><mi>t</mi><mi>h</mi><mi>a</mi><mi>t</mi><mi>w</mi><mi>i</mi><mi>l</mi><mi>l</mi><mi>b</mi><mi>e</mi><mi>r</mi><mi>a</mi><mi>n</mi><mi>d</mi><mi>o</mi><mi>m</mi><mi>i</mi><mi>z</mi><mi>e</mi><mi>d</mi><mo stretchy="false" form="prefix">|</mo><mi>h</mi><mi>t</mi><mi>t</mi><mi>p</mi><mi>s</mi><mo>:</mo><mi>/</mi><mi>/</mi><mi>d</mi><mi>r</mi><mi>i</mi><mi>v</mi><mi>e</mi><mi>.</mi><mi>g</mi><mi>o</mi><mi>o</mi><mi>g</mi><mi>l</mi><mi>e</mi><mi>.</mi><mi>c</mi><mi>o</mi><mi>m</mi><mi>/</mi><mi>f</mi><mi>i</mi><mi>l</mi><mi>e</mi><mi>/</mi><mi>d</mi><mi>/</mi><mn>1</mn><mi>u</mi><mn>4</mn><mi>T</mi><mi>p</mi><mi>f</mi><mi>k</mi><mi>V</mi><mi>o</mi><mi>n</mi><mi>G</mi><mi>k</mi><mn>9</mn><mi>F</mi><mi>E</mi><mi>w</mi><mn>5</mn><mi>y</mi><mi>g</mi><mi>S</mi><mi>h</mi><mi>Y</mi><mn>1</mn><mi>x</mi><mi>i</mi><mi>u</mi><mi>k</mi><mn>3</mn><mi>F</mi><mi>q</mi><mi>K</mi><mi>o</mi><mn>3</mn><mi>/</mi><mi>v</mi><mi>i</mi><mi>e</mi><mi>w</mi><mi>?</mi><mi>u</mi><mi>s</mi><mi>p</mi><mo>=</mo><mi>s</mi><mi>h</mi><mi>a</mi><mi>r</mi><mi>i</mi><mi>n</mi><mi>g</mi><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="prefix">|</mo><mi>c</mi><mi>l</mi><mi>i</mi><mi>m</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>M</mi><mi>a</mi><mi>p</mi><mi>R</mi><mi>a</mi><mi>n</mi><mi>d</mi><mi>o</mi><mi>m</mi><mi>i</mi><mi>z</mi><mi>e</mi><mo stretchy="false" form="prefix">|</mo><mi>l</mi><mi>o</mi><mi>g</mi><mi>i</mi><mi>c</mi><mi>a</mi><mi>l</mi><mo stretchy="false" form="prefix">|</mo><mi>L</mi><mi>i</mi><mi>s</mi><mi>t</mi><mi>w</mi><mi>i</mi><mi>t</mi><mi>h</mi><mn>2</mn><mi>e</mi><mi>l</mi><mi>e</mi><mi>m</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>s</mi><mo>:</mo><mi>s</mi><mi>r</mi><mi>c</mi><mi>Y</mi><mi>e</mi><mi>a</mi><mi>r</mi><mi>s</mi><mo>,</mo><mi>r</mi><mi>m</mi><mi>Y</mi><mi>e</mi><mi>a</mi><mi>r</mi><mi>s</mi><mi>.</mi><mi>E</mi><mi>a</mi><mi>c</mi><mi>h</mi><mi>o</mi><mi>f</mi><mi>t</mi><mi>h</mi><mi>e</mi><mi>s</mi><mi>e</mi><mi>s</mi><mi>h</mi><mi>o</mi><mi>u</mi><mi>l</mi><mi>d</mi><mi>b</mi><mi>e</mi><mi>a</mi><mi>n</mi><mi>u</mi><mi>m</mi><mi>e</mi><mi>r</mi><mi>i</mi><mi>c</mi><mi>v</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>o</mi><mi>r</mi><mi>o</mi><mi>f</mi><mi>y</mi><mi>e</mi><mi>a</mi><mi>r</mi><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mi>i</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">climateSuitabilityMaps must have layer names that contain the full 4-digit numeric year, e.g., X2010), with 'scrYears' being the pool of years to take data from to use in 'rmYears'. This is intended for cases where future projected climate data is unavailable or corrupt. If TRUE, then it will currently select 2021 as the final year of 'data' and every year beyond that will be randomized |https://drive.google.com/file/d/1u4TpfkVonGk9FEw5ygShY1xiuk3FqKo3/view?usp=sharing                                                                                                          |
-|climateMapRandomize |logical         |List with 2 elements: srcYears, rmYears. Each of these should be a numeric vector of years (sim</annotation></semantics></math>climateSuitabilityMaps must have layer names that contain the full 4-digit numeric year, e.g., X2010), with ‘scrYears’ being the pool of years to take data from to use in ‘rmYears’. This is intended for cases where future projected climate data is unavailable or corrupt. If TRUE, then it will currently select 2021 as the final year of ‘data’ and every year beyond that will be randomized</td>
+<td align="left">List with 2 elements: srcYears, rmYears. Each of these should be a numeric vector of years (sim<span class="math inline">$`climateSuitabilityMaps must have layer names that contain the full 4-digit numeric year, e.g., X2010), with 'scrYears' being the pool of years to take data from to use in 'rmYears'. This is intended for cases where future projected climate data is unavailable or corrupt. If TRUE, then it will currently select 2021 as the final year of 'data' and every year beyond that will be randomized |https://drive.google.com/file/d/1u4TpfkVonGk9FEw5ygShY1xiuk3FqKo3/view?usp=sharing                                                                                                          |
+|climateMapRandomize |logical         |List with 2 elements: srcYears, rmYears. Each of these should be a numeric vector of years (sim`$</span>climateSuitabilityMaps must have layer names that contain the full 4-digit numeric year, e.g., X2010), with ‘scrYears’ being the pool of years to take data from to use in ‘rmYears’. This is intended for cases where future projected climate data is unavailable or corrupt. If TRUE, then it will currently select 2021 as the final year of ‘data’ and every year beyond that will be randomized</td>
 <td align="left"><a href="https://drive.google.com/file/d/1u4TpfkVonGk9FEw5ygShY1xiuk3FqKo3/view?usp=sharing" class="external-link uri">https://drive.google.com/file/d/1u4TpfkVonGk9FEw5ygShY1xiuk3FqKo3/view?usp=sharing</a></td>
 </tr><tr><td align="left">climateMapFiles</td>
 <td align="left">character</td>
@@ -236,7 +257,7 @@
 <div class="section level2">
 <h2 id="output-data">Output data<a class="anchor" aria-label="anchor" href="#output-data"></a></h2>
 <p>Description of the module outputs.</p>
-<table class="table"><colgroup><col width="17%"><col width="8%"><col width="74%"></colgroup><thead><tr><th align="left">objectName</th>
+<table class="table"><colgroup><col width="33%"><col width="33%"><col width="33%"></colgroup><thead><tr><th align="left">objectName</th>
 <th align="left">objectClass</th>
 <th align="left">desc</th>
 </tr></thead><tbody><tr><td align="left">climateSuitabilityMaps</td>
@@ -245,6 +266,9 @@
 </tr><tr><td align="left">windDirStack</td>
 <td align="left">RasterStack</td>
 <td align="left">RasterStack of dominant wind direction maps for every location and year in the study area</td>
+</tr><tr><td align="left">growthCovariateStacks</td>
+<td align="left">list</td>
+<td align="left">Named list, one SpatRaster per growthCovariates parameter value, layers ‘X<year>’ (BioSIM’s year), aligned with rasterToMatch. NULL without growthCovariates.</year></td>
 </tr><tr><td align="left">windSpeedStack</td>
 <td align="left">RasterStack</td>
 <td align="left">RasterStack of wind speed maps (km/h) for every location and year in the study area</td>
@@ -261,6 +285,44 @@
 </div>
 <div class="section level1">
 <h1 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h1>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-Bentz:2010bs" class="csl-entry">
+Bentz, Barbara J, Jacques Régnière, Christopher J Fettig, et al. 2010. “<span class="nocase">Climate Change and Bark Beetles of the Western United States and Canada: Direct and Indirect Effects</span>.” <em>BioScience</em> 60 (8): 602–13. <a href="https://doi.org/10.1525/bio.2010.60.8.6" class="external-link uri">https://doi.org/10.1525/bio.2010.60.8.6</a>.
+</div>
+<div id="ref-Carroll:2004rm" class="csl-entry">
+Carroll, Allan L, Stephen W Taylor, Jacques Régnière, and Les Safranyik. 2004. “<span class="nocase">Effects of Climate Change on Range Expansion by the Mountain Pine Beetle in British Columbia</span>.” In <em>Mountain Pine Beetle Symposium: Challenges and Solutions. October 30-31, 2003, Kelowna, British Columbia.</em>, edited by Terry L Shore, J E Brooks, and J E Stone. Natural Resources Canada.
+</div>
+<div id="ref-Cooke:2009ow" class="csl-entry">
+Cooke, Barry J. 2009. <em><span class="nocase">Forecasting mountain pine beetle-overwintering mortality in a variable environment</span></em>. Canadian Forest Service, Pacific Forestry Centre.
+</div>
+<div id="ref-Cooke:2017fem" class="csl-entry">
+Cooke, Barry J, and Allan L Carroll. 2017. “<span class="nocase">Predicting the risk of mountain pine beetle spread to eastern pine forests: Considering uncertainty in uncertain times</span>.” <em>Forest Ecology and Management</em> 396: 11–25.
+</div>
+<div id="ref-Fortin:2021" class="csl-entry">
+Fortin, Mathieu, Remi Saint-Amant, and Canadian Forest Service. 2021. <em>BioSIM: ’BioSIM’ Client for Climate Variables</em>. <a href="https://sourceforge.net/p/mrnfforesttools/biosimclient/wiki/BioSIM-R/" class="external-link uri">https://sourceforge.net/p/mrnfforesttools/biosimclient/wiki/BioSIM-R/</a>.
+</div>
+<div id="ref-Logan:2003fr" class="csl-entry">
+Logan, Jesse A, Jacques Régnière, and James A Powell. 2003. “<span class="nocase">Assessing the impacts of global warming on forest pest dynamics</span>.” <em>Frontiers in Ecology and the Environment</em> 1 (3): 130–37. <a href="https://doi.org/10.1890/1540-9295(2003)001%5B0130:ATIOGW%5D2.0.CO;2" class="external-link">https://doi.org/10.1890/1540-9295(2003)001[0130:ATIOGW]2.0.CO;2</a>.
+</div>
+<div id="ref-Nealis:2014re" class="csl-entry">
+Nealis, Vince G, and Barry J Cooke. 2014. <em><span class="nocase">Risk assessment of the threat of mountain pine beetle to Canada’s boreal and eastern pine forests</span></em>. Canadian Council of Forest Ministers. <a href="http://cfs.nrcan.gc.ca/publications?id=35406" class="external-link uri">http://cfs.nrcan.gc.ca/publications?id=35406</a>.
+</div>
+<div id="ref-Nealis:2008gc" class="csl-entry">
+Nealis, Vince G, and Brian Peter. 2008. <em><span class="nocase">Risk assessment of the threat of mountain pine beetle to Canada’s boreal and eastern pine forests</span></em>. Information Report. Natural Resources Canada, Canadian Forest Service, Pacific Forestry Centre.
+</div>
+<div id="ref-Regniere:2007ip" class="csl-entry">
+Régnière, Jacques, and Barbara Bentz. 2007. “<span class="nocase">Modeling cold tolerance in the mountain pine beetle, Dendroctonus ponderosae</span>.” <em>Journal of Insect Physiology</em> 53 (6): 559–72. <a href="https://doi.org/10.1016/j.jinsphys.2007.02.007" class="external-link uri">https://doi.org/10.1016/j.jinsphys.2007.02.007</a>.
+</div>
+<div id="ref-Regniere:1995BioSim" class="csl-entry">
+Régnière, Jacques, Barry J Cooke, and V Bergeron. 1995. <em><span class="nocase">BioSIM: a computer-based decision support tool for seasonal planning of pest management activities. User’s manual.</span></em> Natural Resources Canada, Canadian Forest Service, Laurentian Forestry Centre.
+</div>
+<div id="ref-Safranyik:2010ce" class="csl-entry">
+Safranyik, Les, Allan L Carroll, Jacques Régnière, et al. 2010. “<span class="nocase">Potential for range expansion of mountain pine beetle into the boreal forest of North America</span>.” <em>The Canadian Entomologist</em> 142 (5): 415–42. <a href="https://doi.org/10.4039/n08-CPA01" class="external-link uri">https://doi.org/10.4039/n08-CPA01</a>.
+</div>
+<div id="ref-Safranyik:1975bk" class="csl-entry">
+Safranyik, Les, D M Shrimpton, and H S Whitney. 1975. “<span class="nocase">An interpretation of the interaction between lodgepole pine, the mountain pine beetle, and its associated blue stain fungi in western Canada</span>.” In <em>Management of Lodgepole Pine Ecosystems Symposium Proceedings</em>, edited by D M Baumgartner. Washington State University Coop. Extension Service. <a href="http://wfiwc.org/sites/default/files/Safranyik_Shrimpton_Whitney_1975.pdf" class="external-link uri">http://wfiwc.org/sites/default/files/Safranyik_Shrimpton_Whitney_1975.pdf</a>.
+</div>
+</div>
 </div>
 
 
