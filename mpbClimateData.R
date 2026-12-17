@@ -599,7 +599,13 @@ digNameGenerator <- function(nam) {
 aggregateRasByDT <- function(ras, newRas, fn = sum) {
   whNonNA <- which(!is.na(ras[]))
   rc2 <- rowColFromCell(ras, whNonNA)
-  ## a supplied grid can come back from postProcess with a resolution of 500.00000000000017 (MPB B, 2026-12-17)
+  ## GUARD for a terra bug; remove it (back to an exact `%% 1 == 0` test) once terra has the fix.
+  ## terra::wrap()/unwrap(), which Cache() and SpaDES apply to every SpatRaster, stores the extent with
+  ## 15 significant digits, so a grid whose edges need more comes back slightly changed: MPB "B"'s
+  ## rasterToMatch (xmin 165714.6671201805) came back at 500.00000000000017 m, and its aggregated
+  ## climate template was then not an exact multiple of the 500 m DEM (2026-12-17).
+  ## Fix proposed upstream: https://github.com/rspatial/terra/pull/2269. When it is in a terra release,
+  ## require that terra version in reqdPkgs and remove this tolerance.
   ratio <- res(newRas)/res(ras)
   if (any(abs(ratio - round(ratio)) > 1e-6))
     stop("The resolutions of the original raster and new raster are not integer multiples")

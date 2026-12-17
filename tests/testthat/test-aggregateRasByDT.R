@@ -1,5 +1,5 @@
 test_that("aggregateRasByDT accepts a resolution that is a multiple up to floating-point error", {
-  ## MPB B (2026-12-17): rasterToMatch came back from postProcess at 500.00000000000017 m; the 30 km climate
+  ## MPB B (2026-12-17): rasterToMatch came back from terra::wrap()/unwrap() at 500.00000000000017 m (rspatial/terra#2269); the 30 km climate
   ## template made from it was "not integer multiples" of an exact 500 m raster (the DEM)
   ras <- terra::rast(nrows = 6, ncols = 6, xmin = 0, xmax = 3000, ymin = 0, ymax = 3000,
                      crs = "EPSG:3400", vals = 1:36)
