@@ -14,7 +14,7 @@ defineModule(sim, list(
     person(c("Eliot", "JB"), "McIntire", email = "eliot.mcintire@canada.ca", role = "aut")
   ),
   childModules = character(0),
-  version = numeric_version("0.0.1"),
+  version = numeric_version("0.0.2"),
   spatialExtent = raster::extent(rep(NA_real_, 4)),
   timeframe = as.POSIXlt(c(NA, NA)),
   timeunit = "year",
@@ -599,9 +599,11 @@ digNameGenerator <- function(nam) {
 aggregateRasByDT <- function(ras, newRas, fn = sum) {
   whNonNA <- which(!is.na(ras[]))
   rc2 <- rowColFromCell(ras, whNonNA)
-  if (!all(((res(newRas)/res(ras)) %% 1) == 0))
+  ## a supplied grid can come back from postProcess with a resolution of 500.00000000000017 (MPB B, 2026-12-17)
+  ratio <- res(newRas)/res(ras)
+  if (any(abs(ratio - round(ratio)) > 1e-6))
     stop("The resolutions of the original raster and new raster are not integer multiples")
-  disaggregateFactor <- unique(res(newRas)/res(ras))
+  disaggregateFactor <- unique(round(ratio))
   dt <- data.table(vals = ras[][whNonNA], ceiling(rc2 / disaggregateFactor))
   setnames(dt, old = c("V1", "V2"), new = c("row", "col"))
   dt2 <- dt[, list(vals = fn(vals)), by = c("row", "col")]
